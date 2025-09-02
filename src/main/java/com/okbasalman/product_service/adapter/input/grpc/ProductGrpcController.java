@@ -50,7 +50,8 @@ public class ProductGrpcController extends ProductServiceImplBase {
             responseObserver.onError(Status.INTERNAL.withDescription(e.getMessage()).asRuntimeException());
         }
     }
-
+    // Other Methods
+    
     @Override
     public void getAllProducts(Empty request, StreamObserver<ProductListResponse> responseObserver) {
         try {

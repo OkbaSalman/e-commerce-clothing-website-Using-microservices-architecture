@@ -35,6 +35,8 @@ public class JpaProductRepository implements ProductRepositoryPort {
         return mapToProduct(entity);
     }
 
+    // Other Methods
+
     @Override
     public List<Product> findAll() {
         return productRepository.findAllWithVariants().stream()

@@ -26,6 +26,8 @@ public class ProductService implements ProductUseCase{
         return productRepositoryPort.findById(id);
     }
 
+    // Other Methods
+
     @Override
     @Transactional
     public List<Product> getAllProducts() {
