@@ -1,0 +1,101 @@
+syntax = "proto3";
+package auth;
+option java_multiple_files=true;
+option java_package="com.okbasalman.grpcauth";
+option java_outer_classname="Auth";
+
+
+// User Register
+message User {
+  string username = 1;
+  string email = 2;
+  string password = 3;
+}
+
+message RegisterResponse {
+  bool success = 1;
+  string message = 2;
+  int32 status_code = 3;
+}
+
+// Login 
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginResponse{
+  string access_token = 1;
+  int32 expires_in = 2;
+  int32 refresh_expires_in = 3;
+  string refresh_token = 4;
+  string role = 5;
+}
+// Logout
+message LogoutRequest{
+  string refresh_token = 1;
+}
+message LogoutResponse{
+  bool logout = 1;
+}
+
+// Refresh Token
+message RefreshRequest{
+  string refresh_token = 1;
+}
+message RefreshResponse{
+  string access_token = 1;
+  int32 expires_in = 2;
+  int32 refresh_expires_in = 3;
+  string refresh_token = 4;
+}
+
+
+//User Info
+message UserInfoRequest{
+  string email = 1;
+  
+}
+message UserInfoResponse{
+  string username = 1;
+  repeated string favoriteProducts= 2;
+}
+
+
+message DeleteRequest{
+  string email = 1;
+}
+
+message VerifyEmailRequest{
+  string email = 1;
+}
+message ToggleFavoriteProductRequest{
+  int64 id = 1;
+  string email = 2;
+}
+message ToggleFavoriteProductResponse{
+  bool success = 1;
+}
+message Users{
+  string email = 1;
+  string username= 2;
+  int64 createdAt =3;
+  bool isEmailVerified =4;
+}
+message UsersResponse{
+  repeated Users users=1;
+}
+message Empty{}
+
+// Service definition
+service AuthService {
+  rpc Register (User) returns (RegisterResponse);
+  rpc Login (LoginRequest) returns (LoginResponse);
+  rpc Logout (LogoutRequest) returns (LogoutResponse);
+  rpc RefreshToken (RefreshRequest) returns (RefreshResponse);
+  rpc GetUserInfo (UserInfoRequest) returns (UserInfoResponse);
+  rpc DeleteUser (DeleteRequest) returns (Empty);
+  rpc SaveEmail (VerifyEmailRequest) returns (Empty);
+  rpc ToggleFavoriteProduct (ToggleFavoriteProductRequest) returns (ToggleFavoriteProductResponse);
+  rpc GetAllUsers (Empty) returns (UsersResponse);
+}
