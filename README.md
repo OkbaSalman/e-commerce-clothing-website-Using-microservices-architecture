@@ -74,7 +74,7 @@ This ensures:
 
 ## Security and Authentication
 
-Authentication and authorization are handled באמצעות **Keycloak**, providing:
+Authentication and authorization are handled **Keycloak**, providing:
 
 * Centralized identity management
 * JWT-based authentication
